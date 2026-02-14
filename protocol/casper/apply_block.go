@@ -5,12 +5,12 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/state"
+	"github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/state"
 )
 
 // ApplyBlock used to receive a new block from upper layer, it provides idempotence
@@ -19,7 +19,7 @@ import (
 // it will return verification when an epoch is reached and the current node is the validator, otherwise return nil
 // the chain module must broadcast the verification
 func (c *Casper) ApplyBlock(block *types.Block) (bc.Hash, error) {
-	if block.Height%consensus.ActiveNetParams.BlocksOfEpoch == 1 {
+	if block.Height%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch == 1 {
 		c.newEpochCh <- block.PreviousBlockHash
 	}
 
@@ -52,7 +52,7 @@ func (c *Casper) applyBlockToCheckpoint(block *types.Block) (*state.Checkpoint, 
 		return nil, err
 	}
 
-	if block.Height%consensus.ActiveNetParams.BlocksOfEpoch == 1 {
+	if block.Height%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch == 1 {
 		node = node.newChild()
 	}
 	return node.Checkpoint, node.Increase(block)
@@ -68,7 +68,7 @@ func (c *Casper) checkpointNodeByHash(hash bc.Hash) (*treeNode, error) {
 		return nil, err
 	}
 
-	if block.Height%consensus.ActiveNetParams.BlocksOfEpoch == 0 {
+	if block.Height%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch == 0 {
 		return nil, errors.New("checkpointNodeByHash fail on previous round checkpoint")
 	}
 
@@ -77,7 +77,7 @@ func (c *Casper) checkpointNodeByHash(hash bc.Hash) (*treeNode, error) {
 		return nil, err
 	}
 
-	if block.Height%consensus.ActiveNetParams.BlocksOfEpoch == 1 {
+	if block.Height%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch == 1 {
 		node = node.newChild()
 	}
 	return node, node.Increase(block)

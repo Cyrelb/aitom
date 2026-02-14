@@ -1,8 +1,8 @@
 package bc
 
 import (
-	"github.com/bytom/bytom/crypto/sha3pool"
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	"github.com/cyrelb/aitom/errors"
 )
 
 // Convenience routines for accessing entries of specific types by ID.

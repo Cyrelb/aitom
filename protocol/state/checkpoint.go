@@ -4,12 +4,12 @@ import (
 	"encoding/hex"
 	"sort"
 
-	"github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 // CheckpointStatus represent current status of checkpoint
@@ -18,13 +18,10 @@ type CheckpointStatus uint8
 const (
 	// Growing means that the checkpoint has not ended the current epoch
 	Growing CheckpointStatus = iota
-
 	// Unjustified means thant the checkpoint has ended the current epoch, but not been justified
 	Unjustified
-
 	// Justified if checkpoint is the root, or there exists a super link c′ → c where c′ is justified
 	Justified
-
 	// Finalized if checkpoint c is justified and there is a sup link c→c′ where c′is a direct child of c
 	Finalized
 )
@@ -102,14 +99,13 @@ func (c *Checkpoint) ContainsVerification(validatorOrder int, sourceHash *bc.Has
 
 func (c *Checkpoint) GetValidator(timeStamp uint64) *Validator {
 	validators := c.EffectiveValidators()
-	startTimestamp := c.Timestamp + consensus.ActiveNetParams.BlockTimeInterval
+	startTimestamp := c.Timestamp + consensus.ActiveNetParams.CasperConfig.BlockTimeInterval // ← CORRIGÉ : .CasperConfig
 	order := getValidatorOrder(startTimestamp, timeStamp, uint64(len(validators)))
 	for _, validator := range validators {
 		if validator.Order == int(order) {
 			return validator
 		}
 	}
-
 	// this should never happen
 	return nil
 }
@@ -120,7 +116,7 @@ func (c *Checkpoint) Increase(block *types.Block) error {
 		return errIncreaseCheckpoint
 	}
 
-	if block.Height%consensus.ActiveNetParams.BlocksOfEpoch == 0 {
+	if block.Height%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch == 0 { // ← CORRIGÉ : .CasperConfig
 		c.Status = Unjustified
 	}
 
@@ -164,7 +160,7 @@ func (c *Checkpoint) AllValidators() []*Validator {
 
 	var validators []*Validator
 	for pubKey, voteNum := range c.Votes {
-		if voteNum >= consensus.ActiveNetParams.MinValidatorVoteNum {
+		if voteNum >= consensus.ActiveNetParams.CasperConfig.MinValidatorVoteNum { // ← CORRIGÉ : .CasperConfig
 			validators = append(validators, &Validator{
 				PubKey:  pubKey,
 				VoteNum: c.Votes[pubKey],
@@ -205,19 +201,20 @@ func (c *Checkpoint) applyVotes(block *types.Block) {
 
 func getValidatorOrder(startTimestamp, blockTimestamp, numOfValidators uint64) uint64 {
 	// One round of product block time for all consensus nodes
-	roundBlockTime := numOfValidators * consensus.ActiveNetParams.BlockTimeInterval
+	roundBlockTime := numOfValidators * consensus.ActiveNetParams.CasperConfig.BlockTimeInterval // ← CORRIGÉ : .CasperConfig
 	// The start time of the last round of product block
 	lastRoundStartTime := startTimestamp + (blockTimestamp-startTimestamp)/roundBlockTime*roundBlockTime
 	// Order of blocker
-	return (blockTimestamp - lastRoundStartTime) / consensus.ActiveNetParams.BlockTimeInterval
+	return (blockTimestamp - lastRoundStartTime) / consensus.ActiveNetParams.CasperConfig.BlockTimeInterval // ← CORRIGÉ : .CasperConfig
 }
 
 func federationValidators() map[string]*Validator {
 	validators := map[string]*Validator{}
 	if consensus.ActiveNetParams.Name == consensus.SoloNetParams.Name {
-		consensus.ActiveNetParams.FederationXpubs = []chainkd.XPub{config.CommonConfig.PrivateKey().XPub()}
+		consensus.ActiveNetParams.CasperConfig.FederationXpubs = []chainkd.XPub{config.CommonConfig.PrivateKey().XPub()} // ← CORRIGÉ : .CasperConfig
 	}
-	for i, xPub := range consensus.ActiveNetParams.FederationXpubs {
+
+	for i, xPub := range consensus.ActiveNetParams.CasperConfig.FederationXpubs { // ← CORRIGÉ : .CasperConfig
 		validators[xPub.String()] = &Validator{PubKey: xPub.String(), Order: i}
 	}
 	return validators

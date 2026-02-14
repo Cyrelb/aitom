@@ -5,8 +5,8 @@ import (
 
 	"github.com/davecgh/go-spew/spew"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestOutputIDAndNonceOp(t *testing.T) {

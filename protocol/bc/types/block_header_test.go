@@ -9,9 +9,9 @@ import (
 
 	"github.com/davecgh/go-spew/spew"
 
-	"github.com/bytom/bytom/encoding/blockchain"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/encoding/blockchain"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestBlockHeader(t *testing.T) {

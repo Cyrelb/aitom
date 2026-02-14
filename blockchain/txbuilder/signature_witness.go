@@ -6,11 +6,11 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/crypto/sha3pool"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/vm"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/vm"
 )
 
 type (

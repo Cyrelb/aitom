@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/errors"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/errors"
 )
 
 const tokenSize = 32

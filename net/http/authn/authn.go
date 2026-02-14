@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/bytom/bytom/accesstoken"
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/accesstoken"
+	"github.com/cyrelb/aitom/errors"
 )
 
 const tokenExpiry = time.Minute * 5

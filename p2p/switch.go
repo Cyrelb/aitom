@@ -10,17 +10,17 @@ import (
 	log "github.com/sirupsen/logrus"
 	cmn "github.com/tendermint/tmlibs/common"
 
-	cfg "github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/event"
-	"github.com/bytom/bytom/p2p/connection"
-	"github.com/bytom/bytom/p2p/discover/dht"
-	"github.com/bytom/bytom/p2p/discover/mdns"
-	"github.com/bytom/bytom/p2p/netutil"
-	"github.com/bytom/bytom/p2p/security"
-	"github.com/bytom/bytom/version"
+	cfg "github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/event"
+	"github.com/cyrelb/aitom/p2p/connection"
+	"github.com/cyrelb/aitom/p2p/discover/dht"
+	"github.com/cyrelb/aitom/p2p/discover/mdns"
+	"github.com/cyrelb/aitom/p2p/netutil"
+	"github.com/cyrelb/aitom/p2p/security"
+	"github.com/cyrelb/aitom/version"
 )
 
 const (

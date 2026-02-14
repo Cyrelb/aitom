@@ -5,12 +5,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/blockchain/txbuilder"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/blockchain/txbuilder"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestReserveBtmUtxoChain(t *testing.T) {

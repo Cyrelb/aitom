@@ -5,15 +5,15 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/event"
-	"github.com/bytom/bytom/netsync/chainmgr"
-	"github.com/bytom/bytom/netsync/consensusmgr"
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/p2p"
-	"github.com/bytom/bytom/protocol"
+	"github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/event"
+	"github.com/cyrelb/aitom/netsync/chainmgr"
+	"github.com/cyrelb/aitom/netsync/consensusmgr"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/p2p"
+	"github.com/cyrelb/aitom/protocol"
 )
 
 const (

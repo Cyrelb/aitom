@@ -8,9 +8,9 @@ import (
 
 	"github.com/golang/protobuf/proto"
 
-	"github.com/bytom/bytom/crypto/sha3pool"
-	"github.com/bytom/bytom/encoding/blockchain"
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	"github.com/cyrelb/aitom/encoding/blockchain"
+	"github.com/cyrelb/aitom/errors"
 )
 
 // Entry is the interface implemented by each addressable unit in a

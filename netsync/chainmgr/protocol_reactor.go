@@ -6,10 +6,10 @@ import (
 	log "github.com/sirupsen/logrus"
 	"github.com/tendermint/go-wire"
 
-	"github.com/bytom/bytom/errors"
-	msgs "github.com/bytom/bytom/netsync/messages"
-	"github.com/bytom/bytom/p2p"
-	"github.com/bytom/bytom/p2p/connection"
+	"github.com/cyrelb/aitom/errors"
+	msgs "github.com/cyrelb/aitom/netsync/messages"
+	"github.com/cyrelb/aitom/p2p"
+	"github.com/cyrelb/aitom/p2p/connection"
 )
 
 //ProtocolReactor handles new coming protocol message.

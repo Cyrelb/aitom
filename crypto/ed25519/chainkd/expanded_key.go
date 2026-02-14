@@ -15,7 +15,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/bytom/bytom/crypto/ed25519/internal/edwards25519"
+	"github.com/cyrelb/aitom/crypto/ed25519/internal/edwards25519"
 )
 
 const (

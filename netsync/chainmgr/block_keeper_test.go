@@ -6,17 +6,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bytom/bytom/consensus"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/errors"
-	msgs "github.com/bytom/bytom/netsync/messages"
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/test/mock"
-	"github.com/bytom/bytom/testcontrol"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/consensus"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/errors"
+	msgs "github.com/cyrelb/aitom/netsync/messages"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/test/mock"
+	"github.com/cyrelb/aitom/testcontrol"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestCheckSyncType(t *testing.T) {

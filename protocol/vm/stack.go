@@ -3,7 +3,7 @@ package vm
 import (
 	"github.com/holiman/uint256"
 
-	"github.com/bytom/bytom/math/checked"
+	"github.com/cyrelb/aitom/math/checked"
 )
 
 func opToAltStack(vm *virtualMachine) error {

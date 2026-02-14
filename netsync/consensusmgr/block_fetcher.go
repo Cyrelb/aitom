@@ -4,8 +4,8 @@ import (
 	log "github.com/sirupsen/logrus"
 	"gopkg.in/karalabe/cookiejar.v2/collections/prque"
 
-	"github.com/bytom/bytom/p2p/security"
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/p2p/security"
+	"github.com/cyrelb/aitom/protocol/bc"
 )
 
 const (

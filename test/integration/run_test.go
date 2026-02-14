@@ -3,9 +3,9 @@ package integration
 import (
 	"fmt"
 
-	cfg "github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/util"
+	cfg "github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/util"
 )
 
 // Mock config.

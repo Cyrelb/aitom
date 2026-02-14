@@ -9,7 +9,7 @@ import (
 	"testing"
 	"testing/iotest"
 
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/errors"
 )
 
 func TestHandler(t *testing.T) {

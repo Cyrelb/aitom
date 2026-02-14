@@ -7,17 +7,17 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	cfg "github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/event"
-	msgs "github.com/bytom/bytom/netsync/messages"
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/p2p"
-	"github.com/bytom/bytom/p2p/security"
-	core "github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
+	cfg "github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/event"
+	msgs "github.com/cyrelb/aitom/netsync/messages"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/p2p"
+	"github.com/cyrelb/aitom/p2p/security"
+	core "github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 const (

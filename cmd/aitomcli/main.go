@@ -3,7 +3,7 @@ package main
 import (
 	"runtime"
 
-	cmd "github.com/bytom/bytom/cmd/bytomcli/commands"
+	cmd "github.com/cyrelb/aitom/cmd/aitomcli/commands"
 )
 
 func main() {

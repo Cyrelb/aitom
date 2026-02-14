@@ -1,7 +1,7 @@
 package consensusmgr
 
 import (
-	"github.com/bytom/bytom/netsync/peers"
+	"github.com/cyrelb/aitom/netsync/peers"
 )
 
 // BroadcastMsg the message that can be broadcast

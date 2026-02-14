@@ -6,11 +6,11 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/state"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/state"
 )
 
 const logModule = "validation"
@@ -27,10 +27,10 @@ var (
 
 func checkBlockTime(b, parent *types.BlockHeader) error {
 	now := uint64(time.Now().UnixNano() / 1e6)
-	if b.Timestamp < (parent.Timestamp + consensus.ActiveNetParams.BlockTimeInterval) {
+	if b.Timestamp < (parent.Timestamp + consensus.ActiveNetParams.CasperConfig.BlockTimeInterval) {
 		return errBadTimestamp
 	}
-	if b.Timestamp > (now + consensus.ActiveNetParams.MaxTimeOffsetMs) {
+	if b.Timestamp > (now + consensus.ActiveNetParams.CasperConfig.MaxTimeOffsetMs) {
 		return errBadTimestamp
 	}
 
@@ -49,7 +49,7 @@ func checkCoinbaseAmount(b *types.Block, checkpoint *state.Checkpoint) error {
 		}
 	}
 
-	if b.Height%consensus.ActiveNetParams.BlocksOfEpoch != 1 {
+	if b.Height%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch != 1 {
 		if len(tx.Outputs) != 1 || tx.Outputs[0].Amount != 0 {
 			return errors.Wrap(ErrWrongCoinbaseTransaction, "dismatch output number or amount")
 		}

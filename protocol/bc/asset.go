@@ -5,8 +5,8 @@ import (
 	"errors"
 	"io"
 
-	"github.com/bytom/bytom/crypto/sha3pool"
-	"github.com/bytom/bytom/encoding/blockchain"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	"github.com/cyrelb/aitom/encoding/blockchain"
 )
 
 // NewAssetID convert byte array to aseet id

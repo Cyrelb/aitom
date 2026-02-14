@@ -8,11 +8,11 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/bytom/bytom/crypto/sha3pool"
-	"github.com/bytom/bytom/database"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/vm"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	"github.com/cyrelb/aitom/database"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/vm"
 )
 
 func TestRegisterContract(t *testing.T) {

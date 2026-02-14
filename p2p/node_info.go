@@ -7,9 +7,9 @@ import (
 	"net"
 	"strconv"
 
-	cfg "github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/version"
+	cfg "github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/version"
 )
 
 const maxNodeInfoSize = 10240 // 10Kb

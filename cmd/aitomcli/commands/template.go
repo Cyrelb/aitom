@@ -3,7 +3,7 @@ package commands
 import (
 	"fmt"
 
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/errors"
 )
 
 const (

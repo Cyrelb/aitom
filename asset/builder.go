@@ -8,10 +8,10 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/blockchain/txbuilder"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/blockchain/txbuilder"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 //NewIssueAction create a new asset issue action

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/testutil"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestAddUnconfirmedUtxo(t *testing.T) {

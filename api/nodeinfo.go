@@ -4,11 +4,11 @@ import (
 	"context"
 	"net"
 
-	"github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/p2p"
-	"github.com/bytom/bytom/version"
+	"github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/p2p"
+	"github.com/cyrelb/aitom/version"
 )
 
 type VersionInfo struct {

@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc"
 	log "github.com/sirupsen/logrus"
 	"golang.org/x/sync/semaphore"
 )

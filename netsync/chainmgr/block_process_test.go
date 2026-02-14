@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/test/mock"
-	"github.com/bytom/bytom/testcontrol"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/test/mock"
+	"github.com/cyrelb/aitom/testcontrol"
 )
 
 func TestBlockProcess(t *testing.T) {

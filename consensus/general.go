@@ -8,8 +8,8 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/protocol/bc"
 )
 
 // consensus variables
@@ -36,24 +36,19 @@ const (
 	CoinbaseArbitrarySizeLimit     = 128
 
 	BCRPRequiredBTMAmount = uint64(100000000)
-
-	BTMAlias = "BTM"
+	BTMAlias              = "BTM"
 	defaultVotePendingNum = 302400
 )
 
 type CasperConfig struct {
 	// BlockTimeInterval, milliseconds, the block time interval for producing a block
 	BlockTimeInterval uint64
-
 	// MaxTimeOffsetMs represent the max number of seconds a block time is allowed to be ahead of the current time
 	MaxTimeOffsetMs uint64
-
 	// BlocksOfEpoch represent the block num in one epoch
 	BlocksOfEpoch uint64
-
 	// MinValidatorVoteNum is the minimum vote number of become validator
 	MinValidatorVoteNum uint64
-
 	// VotePendingBlockNumber is the locked block number of vote utxo
 	VotePendingBlockNums []VotePendingBlockNum
 
@@ -90,34 +85,33 @@ func IsBech32SegwitPrefix(prefix string, params *Params) bool {
 	return prefix == params.Bech32HRPSegwit+"1"
 }
 
-// Params store the config for different network
+// Params store the config for different network type
 type Params struct {
 	// Name defines a human-readable identifier for the network.
-	Name            string
+	Name string
 	Bech32HRPSegwit string
 	// DefaultPort defines the default peer-to-peer port for the network.
 	DefaultPort string
-
 	// DNSSeeds defines a list of DNS seeds for the network that are used
 	// as one method to discover peers.
 	DNSSeeds []string
-
 	// CasperConfig defines the casper consensus parameters
-	CasperConfig
+	CasperConfig CasperConfig
 }
 
 // ActiveNetParams is ...
 var ActiveNetParams = MainNetParams
 
 // NetParams is the correspondence between chain_id and Params
-var NetParams = map[string]Params{
-	"mainnet": MainNetParams,
-	"wisdom":  TestNetParams,
-	"solonet": SoloNetParams,
+var NetParams = map[string]*Params{
+	"mainnet":   MainNetParams,
+	"wisdom":    TestNetParams,  // ancien testnet ?
+	"solonet":   SoloNetParams,
+	"aitom-testnet": TestNetParams,  // AJOUT : ton chain_id personnalisé utilise les params du testnet
 }
 
 // MainNetParams is the config for production
-var MainNetParams = Params{
+var MainNetParams = &Params{
 	Name:            "main",
 	Bech32HRPSegwit: "bn",
 	DefaultPort:     "46657",
@@ -141,7 +135,7 @@ var MainNetParams = Params{
 }
 
 // TestNetParams is the config for test-net
-var TestNetParams = Params{
+var TestNetParams = &Params{
 	Name:            "test",
 	Bech32HRPSegwit: "tn",
 	DefaultPort:     "46656",
@@ -161,8 +155,8 @@ var TestNetParams = Params{
 	},
 }
 
-// SoloNetParams is the config for test-net
-var SoloNetParams = Params{
+// SoloNetParams is the config for solo network (local testing)
+var SoloNetParams = &Params{
 	Name:            "solo",
 	Bech32HRPSegwit: "sn",
 	CasperConfig: CasperConfig{
@@ -175,8 +169,9 @@ var SoloNetParams = Params{
 	},
 }
 
+// VotePendingBlockNums returns the vote pending block number for given height
 func VotePendingBlockNums(height uint64) uint64 {
-	for _, pendingNum := range ActiveNetParams.VotePendingBlockNums {
+	for _, pendingNum := range ActiveNetParams.CasperConfig.VotePendingBlockNums {
 		if height >= pendingNum.BeginBlock && height < pendingNum.EndBlock {
 			return pendingNum.Num
 		}

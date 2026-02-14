@@ -6,10 +6,10 @@ import (
 	"io"
 	"time"
 
-	"github.com/bytom/bytom/encoding/blockchain"
-	"github.com/bytom/bytom/encoding/bufpool"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/encoding/blockchain"
+	"github.com/cyrelb/aitom/encoding/bufpool"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
 )
 
 // BlockHeader defines information about a block and is used in the Bytom

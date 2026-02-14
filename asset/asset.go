@@ -10,16 +10,16 @@ import (
 	"github.com/golang/groupcache/lru"
 	"golang.org/x/crypto/sha3"
 
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 // DefaultNativeAsset native BTM asset

@@ -12,7 +12,7 @@ import (
 	"github.com/gorilla/websocket"
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/errors"
 )
 
 // websocketSendBufferSize is the number of elements the send channel

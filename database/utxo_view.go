@@ -1,11 +1,11 @@
 package database
 
 import (
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/database/storage"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/state"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/database/storage"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/state"
 	"github.com/golang/protobuf/proto"
 )
 

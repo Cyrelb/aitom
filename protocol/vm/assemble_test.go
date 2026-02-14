@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"testing"
 
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/errors"
 )
 
 func TestAssemble(t *testing.T) {

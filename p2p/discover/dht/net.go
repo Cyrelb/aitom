@@ -14,8 +14,8 @@ import (
 	"github.com/tendermint/go-wire"
 	"golang.org/x/crypto/sha3"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/p2p/netutil"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/p2p/netutil"
 )
 
 var (

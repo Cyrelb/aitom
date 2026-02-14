@@ -3,8 +3,8 @@ package consensusmgr
 import (
 	"github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/p2p"
-	"github.com/bytom/bytom/p2p/connection"
+	"github.com/cyrelb/aitom/p2p"
+	"github.com/cyrelb/aitom/p2p/connection"
 )
 
 const (

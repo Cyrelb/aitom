@@ -6,9 +6,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/protocol/vm/mocks"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/protocol/vm/mocks"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestNumericOps(t *testing.T) {

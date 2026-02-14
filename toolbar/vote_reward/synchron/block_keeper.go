@@ -5,12 +5,12 @@ import (
 
 	"github.com/jinzhu/gorm"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/toolbar/apinode"
-	"github.com/bytom/bytom/toolbar/common"
-	"github.com/bytom/bytom/toolbar/vote_reward/config"
-	"github.com/bytom/bytom/toolbar/vote_reward/database/orm"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/toolbar/apinode"
+	"github.com/cyrelb/aitom/toolbar/common"
+	"github.com/cyrelb/aitom/toolbar/vote_reward/config"
+	"github.com/cyrelb/aitom/toolbar/vote_reward/database/orm"
 )
 
 var ErrInconsistentDB = errors.New("inconsistent db status")

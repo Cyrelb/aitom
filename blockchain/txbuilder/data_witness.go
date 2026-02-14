@@ -3,7 +3,7 @@ package txbuilder
 import (
 	"encoding/json"
 
-	chainjson "github.com/bytom/bytom/encoding/json"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
 )
 
 // DataWitness used sign transaction

@@ -5,8 +5,8 @@ import (
 	"encoding/hex"
 	"testing"
 
-	"github.com/bytom/bytom/encoding/blockchain"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/encoding/blockchain"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestReadWriteBlockCommitment(t *testing.T) {

@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/encoding/blockchain"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/encoding/blockchain"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
 )
 
 const serRequired = 0x7 // Bit mask accepted serialization flag.

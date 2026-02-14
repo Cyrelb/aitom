@@ -6,14 +6,14 @@ import (
 	"os"
 	"testing"
 
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/blockchain/pseudohsm"
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/validation"
-	"github.com/bytom/bytom/test"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/blockchain/pseudohsm"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/validation"
+	"github.com/cyrelb/aitom/test"
 )
 
 func TestP2PKH(t *testing.T) {

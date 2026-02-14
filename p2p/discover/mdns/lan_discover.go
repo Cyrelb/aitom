@@ -7,7 +7,7 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/event"
+	"github.com/cyrelb/aitom/event"
 )
 
 const (

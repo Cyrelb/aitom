@@ -3,10 +3,10 @@ package contract
 import (
 	"encoding/hex"
 
-	"github.com/bytom/bytom/consensus/segwit"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/consensus/segwit"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 type tracer struct {

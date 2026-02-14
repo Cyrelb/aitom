@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestPushdataOps(t *testing.T) {

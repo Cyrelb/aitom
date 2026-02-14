@@ -7,11 +7,11 @@ import (
 
 	"golang.org/x/crypto/sha3"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/state"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/state"
 )
 
 var errVerifySignature = errors.New("signature of verification message is invalid")
@@ -92,7 +92,7 @@ func (v *verification) toValidCasperSignMsg() ValidCasperSignMsg {
 }
 
 func (v *verification) valid() error {
-	blocksOfEpoch := consensus.ActiveNetParams.BlocksOfEpoch
+	blocksOfEpoch := consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch
 	if v.SourceHeight%blocksOfEpoch != 0 || v.TargetHeight%blocksOfEpoch != 0 {
 		return errVoteToGrowingCheckpoint
 	}

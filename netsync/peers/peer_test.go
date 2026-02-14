@@ -5,10 +5,10 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/p2p/security"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/p2p/security"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 	"github.com/davecgh/go-spew/spew"
 	"github.com/tendermint/tmlibs/flowrate"
 )

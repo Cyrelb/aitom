@@ -8,9 +8,9 @@ import (
 
 	"github.com/tendermint/go-wire"
 
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 const (

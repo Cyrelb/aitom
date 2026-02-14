@@ -11,8 +11,8 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/crypto"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/crypto"
 )
 
 const (

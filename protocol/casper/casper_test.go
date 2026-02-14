@@ -3,9 +3,9 @@ package casper
 import (
 	"testing"
 
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/state"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/state"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestBestChain(t *testing.T) {

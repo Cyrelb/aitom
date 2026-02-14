@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/net/http/httperror"
-	"github.com/bytom/bytom/net/http/reqid"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/net/http/httperror"
+	"github.com/cyrelb/aitom/net/http/reqid"
 )
 
 // Bytom-specific header fields

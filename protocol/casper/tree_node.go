@@ -1,8 +1,8 @@
 package casper
 
 import (
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/state"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/state"
 )
 
 type treeNode struct {

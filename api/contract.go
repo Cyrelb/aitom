@@ -4,12 +4,12 @@ import (
 	"context"
 	"strings"
 
-	"github.com/bytom/bytom/contract"
-	"github.com/bytom/bytom/crypto/sha3pool"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/contract"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 // pre-define errors for supporting bytom errorFormatter

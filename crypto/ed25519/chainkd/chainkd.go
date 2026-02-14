@@ -7,7 +7,7 @@ import (
 	"crypto/sha512"
 	"io"
 
-	"github.com/bytom/bytom/crypto/ed25519/ecmath"
+	"github.com/cyrelb/aitom/crypto/ed25519/ecmath"
 )
 
 type (

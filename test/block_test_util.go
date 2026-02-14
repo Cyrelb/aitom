@@ -1,11 +1,11 @@
 package test
 
 import (
-	"github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/validation"
-	"github.com/bytom/bytom/protocol/vm"
+	"github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/validation"
+	"github.com/cyrelb/aitom/protocol/vm"
 )
 
 // NewBlock create block according to the current status of chain

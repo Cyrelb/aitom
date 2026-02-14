@@ -1,9 +1,9 @@
 package state
 
 import (
-	"github.com/bytom/bytom/consensus/bcrp"
-	"github.com/bytom/bytom/crypto/sha3pool"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/consensus/bcrp"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 // ContractViewpoint represents a view into the set of registered contract

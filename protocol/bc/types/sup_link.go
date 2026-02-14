@@ -3,9 +3,9 @@ package types
 import (
 	"io"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/encoding/blockchain"
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/encoding/blockchain"
+	"github.com/cyrelb/aitom/protocol/bc"
 )
 
 // SupLinks is alias of SupLink slice

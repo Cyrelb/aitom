@@ -14,12 +14,12 @@ import (
 	log "github.com/sirupsen/logrus"
 	"github.com/tendermint/go-wire"
 
-	"github.com/bytom/bytom/common"
-	cfg "github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/crypto"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/p2p/netutil"
-	"github.com/bytom/bytom/version"
+	"github.com/cyrelb/aitom/common"
+	cfg "github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/crypto"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/p2p/netutil"
+	"github.com/cyrelb/aitom/version"
 )
 
 const (

@@ -7,12 +7,12 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 // POST /create-account
@@ -90,7 +90,7 @@ func (a *API) validateAddress(ctx context.Context, ins struct {
 		Valid:   false,
 		IsLocal: false,
 	}
-	address, err := common.DecodeAddress(ins.Address, &consensus.ActiveNetParams)
+	address, err := common.DecodeAddress(ins.Address, consensus.ActiveNetParams)
 	if err != nil {
 		return NewSuccessResponse(resp)
 	}

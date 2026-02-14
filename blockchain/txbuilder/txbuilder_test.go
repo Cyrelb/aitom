@@ -12,17 +12,17 @@ import (
 	"github.com/davecgh/go-spew/spew"
 	"golang.org/x/crypto/sha3"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/vm"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/vm"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 type testAction bc.AssetAmount
@@ -270,7 +270,7 @@ func TestCreateTxByUtxo(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	address, err := common.NewAddressWitnessPubKeyHash(pubHash, &consensus.ActiveNetParams)
+	address, err := common.NewAddressWitnessPubKeyHash(pubHash, consensus.ActiveNetParams)
 	if err != nil {
 		t.Fatal(err)
 	}

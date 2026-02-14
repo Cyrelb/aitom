@@ -3,9 +3,9 @@ package asset
 import (
 	"encoding/json"
 
-	"github.com/bytom/bytom/blockchain/query"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/blockchain/query"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 func isValidJSON(b []byte) bool {

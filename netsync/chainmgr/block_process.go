@@ -5,9 +5,9 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/p2p/security"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/p2p/security"
 )
 
 var errOrphanBlock = errors.New("fast sync inserting orphan block")

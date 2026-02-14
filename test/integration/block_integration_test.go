@@ -1,14 +1,14 @@
 package integration
 
 import (
-	"github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/database"
-	"github.com/bytom/bytom/database/storage"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/state"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/database"
+	"github.com/cyrelb/aitom/database/storage"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/state"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 var blockMap map[int][]*attachBlock

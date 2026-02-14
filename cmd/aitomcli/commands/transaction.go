@@ -9,11 +9,11 @@ import (
 	"github.com/spf13/cobra"
 	jww "github.com/spf13/jwalterweatherman"
 
-	"github.com/bytom/bytom/api"
-	"github.com/bytom/bytom/blockchain/txbuilder"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/util"
+	"github.com/cyrelb/aitom/api"
+	"github.com/cyrelb/aitom/blockchain/txbuilder"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/util"
 )
 
 func init() {

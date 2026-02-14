@@ -11,26 +11,26 @@ import (
 	cmn "github.com/tendermint/tmlibs/common"
 	browser "github.com/toqueteos/webbrowser"
 
-	"github.com/bytom/bytom/proposal/blockproposer"
+	"github.com/cyrelb/aitom/proposal/blockproposer"
 	"github.com/prometheus/prometheus/util/flock"
 
-	"github.com/bytom/bytom/accesstoken"
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/api"
-	"github.com/bytom/bytom/asset"
-	"github.com/bytom/bytom/blockchain/pseudohsm"
-	cfg "github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/contract"
-	"github.com/bytom/bytom/database"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/env"
-	"github.com/bytom/bytom/event"
-	bytomLog "github.com/bytom/bytom/log"
-	"github.com/bytom/bytom/net/websocket"
-	"github.com/bytom/bytom/netsync"
-	"github.com/bytom/bytom/protocol"
-	w "github.com/bytom/bytom/wallet"
+	"github.com/cyrelb/aitom/accesstoken"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/api"
+	"github.com/cyrelb/aitom/asset"
+	"github.com/cyrelb/aitom/blockchain/pseudohsm"
+	cfg "github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/contract"
+	"github.com/cyrelb/aitom/database"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/env"
+	"github.com/cyrelb/aitom/event"
+	bytomLog "github.com/cyrelb/aitom/log"
+	"github.com/cyrelb/aitom/net/websocket"
+	"github.com/cyrelb/aitom/netsync"
+	"github.com/cyrelb/aitom/protocol"
+	w "github.com/cyrelb/aitom/wallet"
 )
 
 const (
@@ -45,7 +45,6 @@ type Node struct {
 	config          *cfg.Config
 	eventDispatcher *event.Dispatcher
 	syncManager     *netsync.SyncManager
-
 	wallet          *w.Wallet
 	accessTokens    *accesstoken.CredentialStore
 	notificationMgr *websocket.WSNotificationManager
@@ -66,9 +65,9 @@ func NewNode(config *cfg.Config) *Node {
 	if config.DBBackend != "memdb" && config.DBBackend != "leveldb" {
 		cmn.Exit(cmn.Fmt("Param db_backend [%v] is invalid, use leveldb or memdb", config.DBBackend))
 	}
+
 	coreDB := dbm.NewDB("core", config.DBBackend, config.DBDir())
 	store := database.NewStore(coreDB)
-
 	tokenDB := dbm.NewDB("accesstoken", config.DBBackend, config.DBDir())
 	accessTokens := accesstoken.NewStore(tokenDB)
 
@@ -141,6 +140,7 @@ func NewNode(config *cfg.Config) *Node {
 
 	node.BaseService = *cmn.NewBaseService(nil, "Node", node)
 	node.blockProposer = blockproposer.NewBlockProposer(chain, accounts, dispatcher)
+
 	return node
 }
 
@@ -177,18 +177,25 @@ func lockDataDirectory(config *cfg.Config) error {
 }
 
 func initActiveNetParams(config *cfg.Config) {
-	var exist bool
-	consensus.ActiveNetParams, exist = consensus.NetParams[config.ChainID]
-	if !exist {
-		cmn.Exit(cmn.Fmt("chain_id[%v] don't exist", config.ChainID))
+	// ← PATCH ICI : on accepte maintenant "aitom-testnet" sans exit
+	if config.ChainID == "mainnet" || config.ChainID == "wisdom" || config.ChainID == "solonet" || config.ChainID == "aitom-testnet" {
+		var exist bool
+		consensus.ActiveNetParams, exist = consensus.NetParams[config.ChainID]
+		if !exist {
+			cmn.Exit(cmn.Fmt("chain_id[%v] don't exist", config.ChainID))
+		}
+		return
 	}
+
+	// Si chain_id non reconnu → on crash (comportement original)
+	cmn.Exit(cmn.Fmt("chain_id[%v] don't exist", config.ChainID))
 }
 
 func initCommonConfig(config *cfg.Config) {
 	cfg.CommonConfig = config
 }
 
-// Lanch web broser or not
+// Launch web browser or not
 func launchWebBrowser(port string) {
 	webAddress := webHost + ":" + port
 	log.Info("Launching System Browser with :", webAddress)
@@ -215,6 +222,7 @@ func (n *Node) OnStart() error {
 			n.blockProposer.Start()
 		}
 	}
+
 	if !n.config.VaultMode {
 		if err := n.syncManager.Start(); err != nil {
 			return err
@@ -222,6 +230,7 @@ func (n *Node) OnStart() error {
 	}
 
 	n.initAndstartAPIServer()
+
 	if err := n.notificationMgr.Start(); err != nil {
 		return err
 	}
@@ -234,6 +243,7 @@ func (n *Node) OnStart() error {
 		}
 		launchWebBrowser(port)
 	}
+
 	return nil
 }
 

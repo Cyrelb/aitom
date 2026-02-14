@@ -7,12 +7,12 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/event"
-	"github.com/bytom/bytom/proposal"
-	"github.com/bytom/bytom/protocol"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/event"
+	"github.com/cyrelb/aitom/proposal"
+	"github.com/cyrelb/aitom/protocol"
 )
 
 const (
@@ -43,7 +43,7 @@ type BlockProposer struct {
 func (b *BlockProposer) generateBlocks() {
 	xpub := config.CommonConfig.PrivateKey().XPub()
 	xpubStr := hex.EncodeToString(xpub[:])
-	ticker := time.NewTicker(time.Duration(consensus.ActiveNetParams.BlockTimeInterval) * time.Millisecond / 4)
+	ticker := time.NewTicker(time.Duration(consensus.ActiveNetParams.CasperConfig.BlockTimeInterval) * time.Millisecond / 4)
 	defer ticker.Stop()
 
 	for {
@@ -58,13 +58,13 @@ func (b *BlockProposer) generateBlocks() {
 
 		now := uint64(time.Now().UnixNano() / 1e6)
 		base := bestBlockHeader.Timestamp
-		if now > bestBlockHeader.Timestamp+consensus.ActiveNetParams.BlockTimeInterval {
-			base = now - consensus.ActiveNetParams.BlockTimeInterval
+		if now > bestBlockHeader.Timestamp+consensus.ActiveNetParams.CasperConfig.BlockTimeInterval {
+			base = now - consensus.ActiveNetParams.CasperConfig.BlockTimeInterval
 		}
-		minTimeToNextBlock := consensus.ActiveNetParams.BlockTimeInterval - base%consensus.ActiveNetParams.BlockTimeInterval
+		minTimeToNextBlock := consensus.ActiveNetParams.CasperConfig.BlockTimeInterval - base%consensus.ActiveNetParams.CasperConfig.BlockTimeInterval
 		nextBlockTime := base + minTimeToNextBlock
-		if (nextBlockTime - now) < consensus.ActiveNetParams.BlockTimeInterval/10 {
-			nextBlockTime += consensus.ActiveNetParams.BlockTimeInterval
+		if (nextBlockTime - now) < consensus.ActiveNetParams.CasperConfig.BlockTimeInterval/10 {
+			nextBlockTime += consensus.ActiveNetParams.CasperConfig.BlockTimeInterval
 		}
 
 		if nextBlockTime > now {
@@ -81,8 +81,8 @@ func (b *BlockProposer) generateBlocks() {
 			continue
 		}
 
-		warnDuration := time.Duration(consensus.ActiveNetParams.BlockTimeInterval*warnTimeNum/warnTimeDenom) * time.Millisecond
-		criticalDuration := time.Duration(consensus.ActiveNetParams.BlockTimeInterval*criticalTimeNum/criticalTimeDenom) * time.Millisecond
+		warnDuration := time.Duration(consensus.ActiveNetParams.CasperConfig.BlockTimeInterval*warnTimeNum/warnTimeDenom) * time.Millisecond
+		criticalDuration := time.Duration(consensus.ActiveNetParams.CasperConfig.BlockTimeInterval*criticalTimeNum/criticalTimeDenom) * time.Millisecond
 		block, err := proposal.NewBlockTemplate(b.chain, validator, b.accountManager, nextBlockTime, warnDuration, criticalDuration)
 		if err != nil {
 			log.WithFields(log.Fields{"module": logModule, "error": err}).Error("failed on create NewBlockTemplate")

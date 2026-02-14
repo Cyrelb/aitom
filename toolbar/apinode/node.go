@@ -3,8 +3,8 @@ package apinode
 import (
 	"encoding/json"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/toolbar/common"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/toolbar/common"
 )
 
 // Node can invoke the api which provide by the full node server

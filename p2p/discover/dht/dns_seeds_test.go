@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/bytom/bytom/consensus"
+	"github.com/cyrelb/aitom/consensus"
 	"github.com/davecgh/go-spew/spew"
 )
 

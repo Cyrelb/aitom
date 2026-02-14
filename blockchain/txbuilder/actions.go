@@ -5,12 +5,12 @@ import (
 	stdjson "encoding/json"
 	"errors"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 // DecodeControlAddressAction convert input data to action struct
@@ -40,7 +40,7 @@ func (a *controlAddressAction) Build(ctx context.Context, b *TemplateBuilder) er
 		return MissingFieldsError(missing...)
 	}
 
-	address, err := common.DecodeAddress(a.Address, &consensus.ActiveNetParams)
+	address, err := common.DecodeAddress(a.Address, consensus.ActiveNetParams)
 	if err != nil {
 		return err
 	}
@@ -215,7 +215,7 @@ func (a *voteOutputAction) Build(ctx context.Context, b *TemplateBuilder) error 
 		return MissingFieldsError(missing...)
 	}
 
-	address, err := common.DecodeAddress(a.Address, &consensus.ActiveNetParams)
+	address, err := common.DecodeAddress(a.Address, consensus.ActiveNetParams)
 	if err != nil {
 		return err
 	}

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"os"
 
-	"github.com/bytom/bytom/toolbar/common"
+	"github.com/cyrelb/aitom/toolbar/common"
 )
 
 type Config struct {

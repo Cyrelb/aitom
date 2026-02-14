@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/bytom/bytom/util"
+	"github.com/cyrelb/aitom/util"
 )
 
 // bytomcli usage template

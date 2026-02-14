@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestRPCCallJSON(t *testing.T) {

@@ -3,12 +3,12 @@ package validation
 import (
 	"bytes"
 
-	"github.com/bytom/bytom/consensus/bcrp"
-	"github.com/bytom/bytom/consensus/segwit"
-	"github.com/bytom/bytom/crypto/sha3pool"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/vm"
+	"github.com/cyrelb/aitom/consensus/bcrp"
+	"github.com/cyrelb/aitom/consensus/segwit"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/vm"
 )
 
 // NewTxVMContext generates the vm.Context for BVM

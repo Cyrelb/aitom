@@ -8,16 +8,16 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/blockchain/txbuilder"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/state"
-	"github.com/bytom/bytom/protocol/validation"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/blockchain/txbuilder"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/state"
+	"github.com/cyrelb/aitom/protocol/validation"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 const (
@@ -165,7 +165,7 @@ func (b *blockBuilder) createCoinbaseTx() (tx *types.Tx, err error) {
 		return nil, err
 	}
 
-	if b.block.Height%consensus.ActiveNetParams.BlocksOfEpoch == 1 && b.block.Height != 1 {
+	if b.block.Height%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch == 1 && b.block.Height != 1 {
 		for controlProgram, amount := range checkpoint.Rewards {
 			if controlProgram == hex.EncodeToString(script) {
 				builder.Outputs()[0].Amount = amount

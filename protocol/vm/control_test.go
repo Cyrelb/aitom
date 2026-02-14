@@ -3,7 +3,7 @@ package vm
 import (
 	"testing"
 
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestControlOps(t *testing.T) {

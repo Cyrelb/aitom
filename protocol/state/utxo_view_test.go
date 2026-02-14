@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/database/storage"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/database/storage"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 var defaultEntry = map[bc.Hash]bc.Entry{

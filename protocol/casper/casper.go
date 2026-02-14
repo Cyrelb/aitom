@@ -5,11 +5,11 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/state"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/state"
 )
 
 var (
@@ -159,7 +159,7 @@ func (c *Casper) parentCheckpointHashByPrevHash(prevBlockHash *bc.Hash) (*bc.Has
 			return nil, err
 		}
 
-		if mod := block.Height % consensus.ActiveNetParams.BlocksOfEpoch; mod == 0 {
+		if mod := block.Height % consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch; mod == 0 {
 			return iterHash, nil
 		} else if mod == 1 {
 			return &block.PreviousBlockHash, nil

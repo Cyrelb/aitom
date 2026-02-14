@@ -10,8 +10,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/math/checked"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/math/checked"
 )
 
 // Assemble converts a string like "2 3 ADD 5 NUMEQUAL" into 0x525393559c.

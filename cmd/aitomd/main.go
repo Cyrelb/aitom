@@ -10,8 +10,8 @@ import (
 	log "github.com/sirupsen/logrus"
 	"github.com/tendermint/tmlibs/cli"
 
-	"github.com/bytom/bytom/cmd/bytomd/commands"
-	"github.com/bytom/bytom/config"
+	"github.com/cyrelb/aitom/cmd/aitomd/commands"
+	"github.com/cyrelb/aitom/config"
 )
 
 // ContextHook is a hook for logrus.

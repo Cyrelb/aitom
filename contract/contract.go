@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"sync"
 
-	dbm "github.com/bytom/bytom/database/leveldb"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/errors"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/errors"
 )
 
 var (

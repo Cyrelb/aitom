@@ -3,9 +3,9 @@ package vmutil
 import (
 	"crypto/ed25519"
 
-	"github.com/bytom/bytom/consensus/bcrp"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/vm"
+	"github.com/cyrelb/aitom/consensus/bcrp"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/vm"
 )
 
 // pre-define errors

@@ -7,11 +7,11 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/tendermint/tmlibs/cli"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/toolbar/common"
-	cfg "github.com/bytom/bytom/toolbar/vote_reward/config"
-	"github.com/bytom/bytom/toolbar/vote_reward/settlementvotereward"
-	"github.com/bytom/bytom/toolbar/vote_reward/synchron"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/toolbar/common"
+	cfg "github.com/cyrelb/aitom/toolbar/vote_reward/config"
+	"github.com/cyrelb/aitom/toolbar/vote_reward/settlementvotereward"
+	"github.com/cyrelb/aitom/toolbar/vote_reward/synchron"
 )
 
 const logModule = "reward"
@@ -45,7 +45,7 @@ func runReward(cmd *cobra.Command, args []string) error {
 	if err := consensus.InitActiveNetParams(config.ChainID); err != nil {
 		log.WithFields(log.Fields{"module": logModule, "error": err}).Fatal("Init ActiveNetParams.")
 	}
-	if rewardStartHeight >= rewardEndHeight || rewardStartHeight%consensus.ActiveNetParams.BlocksOfEpoch != 0 || rewardEndHeight%consensus.ActiveNetParams.BlocksOfEpoch != 0 {
+	if rewardStartHeight >= rewardEndHeight || rewardStartHeight%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch != 0 || rewardEndHeight%consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch != 0 {
 		log.Fatal("Please check the height range, which must be multiple of the number of block rounds.")
 	}
 

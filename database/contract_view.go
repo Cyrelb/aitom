@@ -3,9 +3,9 @@ package database
 import (
 	"bytes"
 
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/state"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/state"
 )
 
 // CalcContractKey calculate contract key

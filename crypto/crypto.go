@@ -1,7 +1,7 @@
 package crypto
 
 import (
-	"github.com/bytom/bytom/common"
+	"github.com/cyrelb/aitom/common"
 	"golang.org/x/crypto/ripemd160"
 	"golang.org/x/crypto/sha3"
 )

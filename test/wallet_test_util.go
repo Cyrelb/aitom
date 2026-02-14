@@ -7,17 +7,17 @@ import (
 	"path"
 	"reflect"
 
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/asset"
-	"github.com/bytom/bytom/blockchain/pseudohsm"
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/contract"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/event"
-	"github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc/types"
-	w "github.com/bytom/bytom/wallet"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/asset"
+	"github.com/cyrelb/aitom/blockchain/pseudohsm"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/contract"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/event"
+	"github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	w "github.com/cyrelb/aitom/wallet"
 )
 
 type walletTestConfig struct {

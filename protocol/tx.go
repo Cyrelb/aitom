@@ -3,12 +3,12 @@ package protocol
 import (
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/consensus/bcrp"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/state"
-	"github.com/bytom/bytom/protocol/validation"
+	"github.com/cyrelb/aitom/consensus/bcrp"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/state"
+	"github.com/cyrelb/aitom/protocol/validation"
 )
 
 // ErrBadTx is returned for transactions failing validation

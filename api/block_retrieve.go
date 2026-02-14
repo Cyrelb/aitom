@@ -3,10 +3,10 @@ package api
 import (
 	"gopkg.in/fatih/set.v0"
 
-	"github.com/bytom/bytom/blockchain/query"
-	chainjson "github.com/bytom/bytom/encoding/json"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/blockchain/query"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 // return best block hash

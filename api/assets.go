@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/bytom/bytom/asset"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	chainjson "github.com/bytom/bytom/encoding/json"
+	"github.com/cyrelb/aitom/asset"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
 
 	log "github.com/sirupsen/logrus"
 )

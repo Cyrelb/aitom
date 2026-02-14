@@ -1,8 +1,8 @@
 package account
 
 import (
-	"github.com/bytom/bytom/blockchain/query"
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/blockchain/query"
+	"github.com/cyrelb/aitom/protocol/bc"
 )
 
 const (

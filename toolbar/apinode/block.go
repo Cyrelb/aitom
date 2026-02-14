@@ -3,9 +3,9 @@ package apinode
 import (
 	"encoding/json"
 
-	"github.com/bytom/bytom/api"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/api"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 func (n *Node) GetBlockByHash(hash string) (*types.Block, error) {

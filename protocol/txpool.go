@@ -9,12 +9,12 @@ import (
 	"github.com/golang/groupcache/lru"
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/consensus/bcrp"
-	"github.com/bytom/bytom/event"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/state"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/consensus/bcrp"
+	"github.com/cyrelb/aitom/event"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/state"
 )
 
 // msg type

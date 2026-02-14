@@ -3,9 +3,9 @@ package bcrp
 import (
 	"bytes"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/vm"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/vm"
 )
 
 const (

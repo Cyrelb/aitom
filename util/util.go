@@ -3,9 +3,9 @@ package util
 import (
 	"context"
 
-	"github.com/bytom/bytom/api"
-	"github.com/bytom/bytom/blockchain/rpc"
-	"github.com/bytom/bytom/env"
+	"github.com/cyrelb/aitom/api"
+	"github.com/cyrelb/aitom/blockchain/rpc"
+	"github.com/cyrelb/aitom/env"
 	jww "github.com/spf13/jwalterweatherman"
 )
 

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/bytom/bytom/encoding/blockchain"
-	"github.com/bytom/bytom/encoding/bufpool"
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/encoding/blockchain"
+	"github.com/cyrelb/aitom/encoding/bufpool"
+	"github.com/cyrelb/aitom/errors"
 )
 
 // serflag variables, start with 1

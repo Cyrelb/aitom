@@ -7,11 +7,11 @@ import (
 
 	"github.com/jinzhu/gorm"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/toolbar/apinode"
-	"github.com/bytom/bytom/toolbar/common"
-	"github.com/bytom/bytom/toolbar/vote_reward/config"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/toolbar/apinode"
+	"github.com/cyrelb/aitom/toolbar/common"
+	"github.com/cyrelb/aitom/toolbar/vote_reward/config"
 )
 
 var (
@@ -53,7 +53,7 @@ func NewSettlementReward(db *gorm.DB, cfg *config.Config, startHeight, endHeight
 
 func (s *SettlementReward) getVoteResultFromDB(height uint64) (voteResults []*voteResult, err error) {
 	query := s.db.Table("utxos").Select("vote_address, sum(vote_num) as vote_num")
-	query = query.Where("(veto_height >= ? or veto_height = 0) and vote_height <= ? and xpub = ?", height-consensus.ActiveNetParams.BlocksOfEpoch+1, height-consensus.ActiveNetParams.BlocksOfEpoch, s.rewardCfg.XPub)
+	query = query.Where("(veto_height >= ? or veto_height = 0) and vote_height <= ? and xpub = ?", height-consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch+1, height-consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch, s.rewardCfg.XPub)
 	query = query.Group("vote_address")
 	if err := query.Scan(&voteResults).Error; err != nil {
 		return nil, err
@@ -63,7 +63,7 @@ func (s *SettlementReward) getVoteResultFromDB(height uint64) (voteResults []*vo
 }
 
 func (s *SettlementReward) Settlement() error {
-	for height := s.startHeight + consensus.ActiveNetParams.BlocksOfEpoch; height <= s.endHeight; height += consensus.ActiveNetParams.BlocksOfEpoch {
+	for height := s.startHeight + consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch; height <= s.endHeight; height += consensus.ActiveNetParams.CasperConfig.BlocksOfEpoch {
 		totalReward, err := s.getCoinbaseReward(height + 1)
 		if err == errNotFoundReward {
 			continue

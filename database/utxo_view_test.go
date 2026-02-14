@@ -4,11 +4,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/bytom/bytom/database/storage"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/state"
-	"github.com/bytom/bytom/testutil"
-	dbm "github.com/bytom/bytom/database/leveldb"
+	"github.com/cyrelb/aitom/database/storage"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/state"
+	"github.com/cyrelb/aitom/testutil"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
 )
 
 func TestSaveUtxoView(t *testing.T) {

@@ -5,9 +5,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/math/checked"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/math/checked"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestParseOp(t *testing.T) {

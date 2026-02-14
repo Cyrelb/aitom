@@ -8,9 +8,9 @@ import (
 	"testing"
 	"testing/quick"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol/vm/mocks"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol/vm/mocks"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 type tracebuf struct {

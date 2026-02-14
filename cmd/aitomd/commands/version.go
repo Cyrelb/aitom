@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/bytom/bytom/version"
+	"github.com/cyrelb/aitom/version"
 )
 
 var versionCmd = &cobra.Command{

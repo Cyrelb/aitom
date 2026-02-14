@@ -3,11 +3,11 @@ package api
 import (
 	"context"
 
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/asset"
-	"github.com/bytom/bytom/blockchain/pseudohsm"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/errors"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/asset"
+	"github.com/cyrelb/aitom/blockchain/pseudohsm"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/errors"
 )
 
 // POST /wallet error

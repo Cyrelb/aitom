@@ -11,9 +11,9 @@ endif
 
 PACKAGES    := $(shell go list ./... | grep -v '/lib/')
 
-BUILD_FLAGS := -ldflags "-X github.com/bytom/bytom/version.GitCommit=`git rev-parse HEAD`"
+BUILD_FLAGS := -ldflags "-X github.com/cyrelb/aitom/version.GitCommit=`git rev-parse HEAD`"
 
-# On utilise déjà les noms "aitom" pour les binaires
+# Noms des binaires finaux
 AITOMD_BINARY64  := aitomd-$(GOOS)_amd64
 AITOMCLI_BINARY64 := aitomcli-$(GOOS)_amd64
 
@@ -24,19 +24,22 @@ AITOMCLI_RELEASE64 := aitomcli-\( (VERSION)- \)(GOOS)_amd64
 
 all: test install
 
-# Compilation simple des binaires principaux
+# Compilation des binaires principaux (depuis les nouveaux dossiers cmd/aitom*)
 aitomd:
-	@echo "Building aitomd to cmd/bytomd/aitomd"
-	@go build $(BUILD_FLAGS) -o cmd/bytomd/aitomd cmd/bytomd/main.go
+	@echo "Building aitomd to cmd/aitomd/aitomd"
+	@go build $(BUILD_FLAGS) -o cmd/aitomd/aitomd cmd/aitomd/main.go
 
 aitomcli:
-	@echo "Building aitomcli to cmd/bytomcli/aitomcli"
-	@go build $(BUILD_FLAGS) -o cmd/bytomcli/aitomcli cmd/bytomcli/main.go
+	@echo "Building aitomcli to cmd/aitomcli/aitomcli"
+	@go build $(BUILD_FLAGS) -o cmd/aitomcli/aitomcli cmd/aitomcli/main.go
 
 install:
 	@echo "Installing aitomd and aitomcli to $(GOPATH)/bin"
-	@go install $(BUILD_FLAGS) ./cmd/bytomd
-	@go install $(BUILD_FLAGS) ./cmd/bytomcli
+	@go install $(BUILD_FLAGS) ./cmd/aitomd
+	@go install $(BUILD_FLAGS) ./cmd/aitomcli
+	@echo "Binaries installed. You can now run:"
+	@echo "  aitomd version"
+	@echo "  aitomcli version"
 
 # Cible pour générer les binaires dans target/
 target:
@@ -45,12 +48,12 @@ target:
 binary: target/\( (AITOMD_BINARY64) target/ \)(AITOMCLI_BINARY64)
 
 target/$(AITOMD_BINARY64):
-	CGO_ENABLED=0 GOARCH=amd64 go build $(BUILD_FLAGS) -o $@ cmd/bytomd/main.go
+	CGO_ENABLED=0 GOARCH=amd64 go build $(BUILD_FLAGS) -o $@ cmd/aitomd/main.go
 
 target/$(AITOMCLI_BINARY64):
-	CGO_ENABLED=0 GOARCH=amd64 go build $(BUILD_FLAGS) -o $@ cmd/bytomcli/main.go
+	CGO_ENABLED=0 GOARCH=amd64 go build $(BUILD_FLAGS) -o $@ cmd/aitomcli/main.go
 
-# Release simplifiée (seulement linux/amd64 pour l'instant)
+# Release simplifiée (linux/amd64 seulement pour l'instant)
 release: clean binary
 	cd target && md5sum $(AITOMD_BINARY64) \( (AITOMCLI_BINARY64) > aitom- \)(VERSION)-linux_amd64.md5
 	cd target && tar -czf aitom-$(VERSION)-linux_amd64.tgz $(AITOMD_BINARY64) \( (AITOMCLI_BINARY64) aitom- \)(VERSION)-linux_amd64.md5
@@ -58,10 +61,11 @@ release: clean binary
 
 clean:
 	@echo "Cleaning binaries built..."
-	@rm -rf cmd/bytomd/aitomd cmd/bytomd/bytomd
-	@rm -rf cmd/bytomcli/aitomcli cmd/bytomcli/bytomcli
+	@rm -rf cmd/aitomd/aitomd cmd/aitomd/bytomd
+	@rm -rf cmd/aitomcli/aitomcli cmd/aitomcli/bytomcli
 	@rm -rf target
-	@rm -rf $(GOPATH)/bin/aitomd $(GOPATH)/bin/aitomcli $(GOPATH)/bin/bytomd $(GOPATH)/bin/bytomcli
+	@rm -rf $(GOPATH)/bin/aitomd $(GOPATH)/bin/aitomcli
+	@rm -rf $(GOPATH)/bin/bytomd $(GOPATH)/bin/bytomcli
 	@echo "Cleaning temp test data..."
 	@rm -rf test/pseudo_hsm*
 	@rm -rf blockchain/pseudohsm/testdata/pseudo/

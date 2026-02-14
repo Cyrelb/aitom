@@ -7,8 +7,8 @@ import (
 
 	"golang.org/x/crypto/sha3"
 
-	"github.com/bytom/bytom/crypto"
-	"github.com/bytom/bytom/math/checked"
+	"github.com/cyrelb/aitom/crypto"
+	"github.com/cyrelb/aitom/math/checked"
 )
 
 func opSha256(vm *virtualMachine) error {

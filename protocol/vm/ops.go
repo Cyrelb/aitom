@@ -6,8 +6,8 @@ import (
 	"math"
 	"reflect"
 
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/math/checked"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/math/checked"
 )
 
 type Op uint8

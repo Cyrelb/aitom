@@ -9,7 +9,7 @@ import (
 
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
 )
 
 const logModule = "pseudohsm"

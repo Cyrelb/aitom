@@ -6,7 +6,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/bytom/bytom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc"
 )
 
 func MustDecodeHash(s string) (h bc.Hash) {

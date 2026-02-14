@@ -6,16 +6,16 @@ import (
 	"net"
 	"time"
 
-	dbm "github.com/bytom/bytom/database/leveldb"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
 	"github.com/tendermint/go-wire"
 	"github.com/tendermint/tmlibs/flowrate"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/event"
-	"github.com/bytom/bytom/netsync/peers"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/test/mock"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/event"
+	"github.com/cyrelb/aitom/netsync/peers"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/test/mock"
 )
 
 type P2PPeer struct {

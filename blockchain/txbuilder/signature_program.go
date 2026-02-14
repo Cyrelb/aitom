@@ -1,8 +1,8 @@
 package txbuilder
 
 import (
-	"github.com/bytom/bytom/protocol/vm"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/protocol/vm"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 // Signature programs constrain how the signed inputs of a transaction

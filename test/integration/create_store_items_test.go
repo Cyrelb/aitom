@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/bytom/bytom/database"
-	"github.com/bytom/bytom/database/storage"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/database"
+	"github.com/cyrelb/aitom/database/storage"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestCreateStoreItems(t *testing.T) {

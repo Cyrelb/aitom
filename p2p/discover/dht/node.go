@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/crypto"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/crypto"
 )
 
 // Node represents a host on the network.

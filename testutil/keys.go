@@ -3,7 +3,7 @@ package testutil
 import (
 	"crypto/ed25519"
 
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
 )
 
 var (

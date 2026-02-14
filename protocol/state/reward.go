@@ -3,8 +3,8 @@ package state
 import (
 	"encoding/hex"
 
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/protocol/bc/types"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/protocol/bc/types"
 )
 
 func (c *Checkpoint) validatorReward() uint64 {

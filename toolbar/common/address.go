@@ -3,10 +3,10 @@ package common
 import (
 	"errors"
 
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/consensus/segwit"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/consensus/segwit"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 func GetAddressFromControlProgram(prog []byte) string {
@@ -24,7 +24,7 @@ func GetAddressFromControlProgram(prog []byte) string {
 }
 
 func buildP2PKHAddress(pubHash []byte) string {
-	address, err := common.NewAddressWitnessPubKeyHash(pubHash, &consensus.ActiveNetParams)
+	address, err := common.NewAddressWitnessPubKeyHash(pubHash, consensus.ActiveNetParams)
 	if err != nil {
 		return ""
 	}
@@ -33,7 +33,7 @@ func buildP2PKHAddress(pubHash []byte) string {
 }
 
 func buildP2SHAddress(scriptHash []byte) string {
-	address, err := common.NewAddressWitnessScriptHash(scriptHash, &consensus.ActiveNetParams)
+	address, err := common.NewAddressWitnessScriptHash(scriptHash, consensus.ActiveNetParams)
 	if err != nil {
 		return ""
 	}
@@ -42,7 +42,7 @@ func buildP2SHAddress(scriptHash []byte) string {
 }
 
 func GetControlProgramFromAddress(address string) ([]byte, error) {
-	decodeaddress, err := common.DecodeAddress(address, &consensus.ActiveNetParams)
+	decodeaddress, err := common.DecodeAddress(address, consensus.ActiveNetParams)
 	if err != nil {
 		return nil, err
 	}

@@ -11,18 +11,18 @@ import (
 	"github.com/google/uuid"
 	log "github.com/sirupsen/logrus"
 
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/consensus/segwit"
-	"github.com/bytom/bytom/crypto"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/crypto/sha3pool"
-	dbm "github.com/bytom/bytom/database/leveldb"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/consensus/segwit"
+	"github.com/cyrelb/aitom/crypto"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/crypto/sha3pool"
+	dbm "github.com/cyrelb/aitom/database/leveldb"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 const (
@@ -611,7 +611,7 @@ func createP2PKH(account *Account, path [][]byte) (*CtrlProgram, error) {
 	derivedPK := derivedXPubs[0].PublicKey()
 	pubHash := crypto.Ripemd160(derivedPK)
 
-	address, err := common.NewAddressWitnessPubKeyHash(pubHash, &consensus.ActiveNetParams)
+	address, err := common.NewAddressWitnessPubKeyHash(pubHash, consensus.ActiveNetParams)
 	if err != nil {
 		return nil, err
 	}
@@ -637,7 +637,7 @@ func createP2SH(account *Account, path [][]byte) (*CtrlProgram, error) {
 	}
 	scriptHash := crypto.Sha256(signScript)
 
-	address, err := common.NewAddressWitnessScriptHash(scriptHash, &consensus.ActiveNetParams)
+	address, err := common.NewAddressWitnessScriptHash(scriptHash, consensus.ActiveNetParams)
 	if err != nil {
 		return nil, err
 	}
@@ -677,7 +677,7 @@ func (m *Manager) getCurrentContractIndex(account *Account, change bool) (uint64
 }
 
 func (m *Manager) getProgramByAddress(address string) ([]byte, error) {
-	addr, err := common.DecodeAddress(address, &consensus.ActiveNetParams)
+	addr, err := common.DecodeAddress(address, consensus.ActiveNetParams)
 	if err != nil {
 		return nil, err
 	}

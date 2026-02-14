@@ -6,12 +6,12 @@ import (
 	"encoding/hex"
 	"strings"
 
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/common"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	chainjson "github.com/bytom/bytom/encoding/json"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/common"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	chainjson "github.com/cyrelb/aitom/encoding/json"
 )
 
 // SignMsgResp is response for sign message
@@ -69,7 +69,7 @@ func (a *API) verifyMessage(ctx context.Context, ins struct {
 
 	derivedPK := ins.DerivedXPub.PublicKey()
 	pubHash := crypto.Ripemd160(derivedPK)
-	addressPubHash, err := common.NewAddressWitnessPubKeyHash(pubHash, &consensus.ActiveNetParams)
+	addressPubHash, err := common.NewAddressWitnessPubKeyHash(pubHash, consensus.ActiveNetParams)
 	if err != nil {
 		return NewErrorResponse(err)
 	}

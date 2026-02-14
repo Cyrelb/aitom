@@ -4,11 +4,11 @@ import (
 	"bytes"
 	"context"
 
-	cfg "github.com/bytom/bytom/config"
-	"github.com/bytom/bytom/errors"
-	"github.com/bytom/bytom/protocol"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/vm"
+	cfg "github.com/cyrelb/aitom/config"
+	"github.com/cyrelb/aitom/errors"
+	"github.com/cyrelb/aitom/protocol"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/vm"
 )
 
 var (

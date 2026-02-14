@@ -5,15 +5,15 @@ import (
 	"math"
 	"testing"
 
-	"github.com/bytom/bytom/account"
-	"github.com/bytom/bytom/blockchain/signers"
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/crypto/ed25519/chainkd"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/bc/types"
-	"github.com/bytom/bytom/protocol/validation"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
-	"github.com/bytom/bytom/testutil"
+	"github.com/cyrelb/aitom/account"
+	"github.com/cyrelb/aitom/blockchain/signers"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/crypto/ed25519/chainkd"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/bc/types"
+	"github.com/cyrelb/aitom/protocol/validation"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/testutil"
 )
 
 func TestValidateUglyTx(t *testing.T) {

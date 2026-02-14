@@ -1,10 +1,10 @@
 package types
 
 import (
-	"github.com/bytom/bytom/consensus"
-	"github.com/bytom/bytom/protocol/bc"
-	"github.com/bytom/bytom/protocol/vm"
-	"github.com/bytom/bytom/protocol/vm/vmutil"
+	"github.com/cyrelb/aitom/consensus"
+	"github.com/cyrelb/aitom/protocol/bc"
+	"github.com/cyrelb/aitom/protocol/vm"
+	"github.com/cyrelb/aitom/protocol/vm/vmutil"
 )
 
 type mapHelper struct {
